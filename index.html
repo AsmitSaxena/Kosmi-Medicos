@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosmi Medicos | Your Trusted Pharmacy</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background-color: #f0fdfa;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2314b8a6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-medical-100 p-2 rounded-lg text-medical-600">
+                        <i data-lucide="plus-circle" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 tracking-tight">Kosmi<span class="text-medical-600">Medicos</span></h1>
+                        <p class="text-xs text-gray-500 font-medium">EST. 2024</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-medical-600 font-medium transition">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-medical-600 font-medium transition">Services</a>
+                    <a href="#products" class="text-gray-600 hover:text-medical-600 font-medium transition">Products</a>
+                    <a href="#contact" class="text-gray-600 hover:text-medical-600 font-medium transition">Contact</a>
+                    <a href="#upload" class="bg-medical-600 text-white px-5 py-2.5 rounded-full hover:bg-medical-700 transition shadow-lg shadow-medical-500/30 font-medium flex items-center gap-2">
+                        <i data-lucide="upload" class="w-4 h-4"></i> Upload Rx
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-medical-600 p-2">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-medical-600 hover:bg-medical-50 rounded-md">Home</a>
+                <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-medical-600 hover:bg-medical-50 rounded-md">Services</a>
+                <a href="#products" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-medical-600 hover:bg-medical-50 rounded-md">Products</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-medical-600 hover:bg-medical-50 rounded-md">Contact</a>
+                <a href="#upload" class="block px-3 py-3 text-base font-medium text-medical-600 bg-medical-50 rounded-md">Upload Prescription</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 hero-pattern overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 fade-in-up">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-medical-100 text-medical-700 text-sm font-semibold mb-6">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-medical-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-medical-500"></span>
+                        </span>
+                        Now Delivering 24/7
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                        Your Health, <br>
+                        <span class="text-medical-600">Our Priority.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        Kosmi Medicos brings the pharmacy to your doorstep. Genuine medicines, personal care products, and expert advice just a click away.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#products" class="px-8 py-3.5 bg-medical-600 text-white rounded-full font-semibold hover:bg-medical-700 transition shadow-lg shadow-medical-500/30 text-center">
+                            Order Medicines
+                        </a>
+                        <a href="tel:+1234567890" class="px-8 py-3.5 bg-white text-gray-700 border border-gray-200 rounded-full font-semibold hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+                        </a>
+                    </div>
+                    
+                    <div class="mt-10 flex items-center gap-6 text-sm text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-medical-500"></i>
+                            100% Genuine
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-medical-500"></i>
+                            Fast Delivery
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 relative fade-in-up" style="animation-delay: 0.2s">
+                   <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-white">
+                        <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?q=80&w=1000&auto=format&fit=crop" alt="Pharmacist" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
+                            <p class="font-bold text-lg">Expert Pharmacists</p>
+                            <p class="text-sm opacity-90">Always here to guide you</p>
+                        </div>
+                   </div>
+                   <!-- Floating Badge -->
+                   <div class="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-xl hidden md:block">
+                       <div class="flex items-center gap-3">
+                           <div class="bg-yellow-100 p-2 rounded-full text-yellow-600">
+                               <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                           </div>
+                           <div>
+                               <p class="font-bold text-gray-900">4.9/5</p>
+                               <p class="text-xs text-gray-500">Customer Rating</p>
+                           </div>
+                       </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Kosmi?</h2>
+                <p class="text-gray-600">We go beyond just selling medicines. We ensure your healthcare journey is smooth, affordable, and accessible.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl transition duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="truck" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Home Delivery</h3>
+                    <p class="text-gray-500">Fast and secure delivery to your doorstep within 2 hours in local areas.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl transition duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-14 h-14 bg-medical-100 rounded-xl flex items-center justify-center text-medical-600 mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">100% Genuine</h3>
+                    <p class="text-gray-500">We source directly from manufacturers. Quality and authenticity guaranteed.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:bg-white hover:shadow-xl transition duration-300 border border-transparent hover:border-gray-100 group">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6 group-hover:scale-110 transition">
+                        <i data-lucide="clock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">24/7 Support</h3>
+                    <p class="text-gray-500">Emergency medicine requirements? We are open round the clock for you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Prescription Section -->
+    <section id="upload" class="py-20 bg-medical-600 relative overflow-hidden">
+        <!-- Decorative circles -->
+        <div class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white opacity-10 rounded-full"></div>
+        <div class="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3 w-96 h-96 bg-white opacity-10 rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Upload Prescription</h2>
+                    <p class="text-gray-600 mb-8">
+                        Don't know the medicine name? Just take a photo of your doctor's prescription and upload it here. We will pack it for you.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-sm font-bold">1</div>
+                            <span class="text-gray-700">Click a clear photo of prescription</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-sm font-bold">2</div>
+                            <span class="text-gray-700">Upload and enter details</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-sm font-bold">3</div>
+                            <span class="text-gray-700">Get confirmation call & delivery</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="md:w-1/2 w-full">
+                    <form id="rx-form" class="space-y-4" onsubmit="handlePrescriptionSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-medical-500 focus:border-transparent outline-none">
+                            <input type="tel" placeholder="Phone Number" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-medical-500 focus:border-transparent outline-none">
+                        </div>
+                        
+                        <div class="relative border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:bg-gray-50 transition cursor-pointer group">
+                            <input type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required>
+                            <div class="flex flex-col items-center">
+                                <i data-lucide="camera" class="w-8 h-8 text-gray-400 mb-2 group-hover:text-medical-600 transition"></i>
+                                <p class="text-sm text-gray-500">Drop file or click to upload</p>
+                                <p class="text-xs text-gray-400 mt-1">JPG, PNG or PDF</p>
+                            </div>
+                        </div>
+
+                        <textarea placeholder="Any specific instructions? (Optional)" rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-medical-500 focus:border-transparent outline-none resize-none"></textarea>
+
+                        <button type="submit" class="w-full bg-gray-900 text-white font-bold py-4 rounded-lg hover:bg-gray-800 transition flex items-center justify-center gap-2">
+                            Submit Prescription
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Shop by Category</h2>
+                    <p class="text-gray-600">Essential products for your daily needs</p>
+                </div>
+                <a href="#" class="hidden md:flex text-medical-600 font-semibold items-center gap-1 hover:gap-2 transition-all">View All <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto mb-4 overflow-hidden rounded-full bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&q=80&w=200" alt="Vitamins" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="font-bold text-gray-900">Vitamins</h3>
+                    <p class="text-sm text-gray-500">Supplements</p>
+                </div>
+
+                <!-- Category 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto mb-4 overflow-hidden rounded-full bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1556228720-19de752660aa?auto=format&fit=crop&q=80&w=200" alt="Baby Care" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="font-bold text-gray-900">Baby Care</h3>
+                    <p class="text-sm text-gray-500">Diapers & Food</p>
+                </div>
+
+                <!-- Category 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto mb-4 overflow-hidden rounded-full bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1576426863848-c2185fc6e941?auto=format&fit=crop&q=80&w=200" alt="Personal Care" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="font-bold text-gray-900">Personal Care</h3>
+                    <p class="text-sm text-gray-500">Skin & Hair</p>
+                </div>
+
+                <!-- Category 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition text-center group cursor-pointer">
+                    <div class="w-24 h-24 mx-auto mb-4 overflow-hidden rounded-full bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&q=80&w=200" alt="Devices" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="font-bold text-gray-900">Devices</h3>
+                    <p class="text-sm text-gray-500">BP & Sugar Monitors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Visit Our Store</h2>
+                    <p class="text-gray-600 mb-8">Have questions? Drop by our store or send us a message. We are happy to help.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-medical-100 p-3 rounded-lg text-medical-600">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Location</h4>
+                                <p class="text-gray-600">123 Health Avenue, Medical District,<br>City Center, 400001</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-medical-100 p-3 rounded-lg text-medical-600">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Phone</h4>
+                                <p class="text-gray-600">+91 98765 43210</p>
+                                <p class="text-sm text-gray-500">Mon-Sun: 9am - 11pm</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="bg-medical-100 p-3 rounded-lg text-medical-600">
+                                <i data-lucide="mail" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Email</h4>
+                                <p class="text-gray-600">support@kosmimedicos.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple visual representation of a map -->
+                <div class="bg-gray-200 rounded-2xl h-80 lg:h-auto min-h-[300px] relative overflow-hidden group">
+                     <!-- Placeholder map image -->
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000" alt="Map" class="w-full h-full object-cover opacity-60 group-hover:opacity-70 transition">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-white px-6 py-3 rounded-full shadow-xl flex items-center gap-2 animate-bounce">
+                            <span class="w-3 h-3 bg-medical-600 rounded-full"></span>
+                            <span class="font-bold text-gray-900">We are here</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <h3 class="text-2xl font-bold text-white mb-4">Kosmi<span class="text-medical-500">Medicos</span></h3>
+                    <p class="text-sm text-gray-400">Your trusted partner for health and wellness. Quality medicines delivered with care.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-medical-500 transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-medical-500 transition">About Us</a></li>
+                        <li><a href="#products" class="hover:text-medical-500 transition">Products</a></li>
+                        <li><a href="#upload" class="hover:text-medical-500 transition">Upload Rx</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-medical-500 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-medical-500 transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-medical-500 transition">Return Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Newsletter</h4>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Email Address" class="bg-gray-800 border-none rounded-lg px-4 py-2 w-full text-sm focus:ring-1 focus:ring-medical-500 outline-none">
+                        <button class="bg-medical-600 text-white px-3 rounded-lg hover:bg-medical-700">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2024 Kosmi Medicos. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification (Hidden by default) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-6 h-6 text-green-400"></i>
+        <div>
+            <h4 class="font-bold">Success!</h4>
+            <p class="text-sm text-gray-300">Prescription uploaded successfully.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.remove('border-b', 'border-gray-100');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.add('border-b', 'border-gray-100');
+            }
+        });
+
+        // Handle Form Submission
+        function handlePrescriptionSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const btn = form.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            // Loading State
+            btn.innerHTML = 'Uploading...';
+            btn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                showToast();
+                form.reset();
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        // Toast Notification Logic
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
